@@ -1,6 +1,14 @@
 # Generate configuration file
 
-## Preparation
+## Note
+
+* If there are large inversions between the genomes, `SyRI` will throw an exception. Please ensure that your chromosome orientations are consistent.
+
+* All genomes must be at the chromosome level, otherwise `SyRI` will throw an exception due to inconsistent chromosome numbers.
+
+## Step-by-Step Manual Generation
+
+### 1. Preparation
 
 Before begin, let's assume that your genome files are all located in the "genomes" directory.
 
@@ -42,7 +50,7 @@ grep '>' refgenome.fa An-1.fa
     ...
 ```
 
-## Sample id
+### 2. Sample id
 
 Store the sample names to file.
 
@@ -50,7 +58,7 @@ Store the sample names to file.
 ls *.fa | grep -v 'reference' | sed 's/.fa//' > sample.id
 ```
 
-## Chromosome id
+### 3. Chromosome id
 
 Store the chromosome names to file.
 
@@ -58,7 +66,7 @@ Store the chromosome names to file.
 grep '>' genomes/refgenome.fa | sed 's/>//' > chr.id
 ```
 
-## Alignment (nucmer)
+### 4. Alignment (nucmer)
 
 Perform pairwise alignments using `nucmer`, filter the alignment results with `delta-filter`, and generate coordinate files using `show-coords`.
 
@@ -76,7 +84,7 @@ for k in (cat ../chr.id); do (cat ../sample.id | parallel -j 5 -k "/usr/bin/time
 cat ../sample.id | parallel -j 5 -k "for i in (cat ../chr.id); do cat {}."$i".aligns >> {}.aligns; done" &
 ```
 
-## SyRI
+### 5. SyRI
 
 Use `SyRI` to find synteny blocks.
 
@@ -85,11 +93,36 @@ mkdir syri; cd syri
 cat ../sample.id | parallel -j 20 -k "/usr/bin/time -v syri -c ../nucmer/{}.coords -d ../nucmer/{}.filter.delta -r ../genomes/refgenome.fa -q ../genomes/{}.fa --nc 5 --all --prefix {}. 2>{}.log" &
 ```
 
-## Check
+### 6. Check
 
 Finally, and most importantly, ensure that the chromosome order in the `syri.out` file matches that in `aligns`. You can verify this as follows:
 
 ```shell
 grep 'Alignments between' An-1.aligns
 cut -f1 An-1.syri.out | uniq
+```
+
+## One-Click Generation
+
+### 1. Requirements
+
+* `nucmer`
+* `syri`
+
+### 2. Preparation
+
+Before begin, you need to prepare a configuration file containing the paths to the sample genomes:
+
+```shell
+# config.txt
+sample1 genome1.fa
+sample2 genome2.fa
+...
+sampleN genomeN.fa
+```
+
+### 3. Run
+
+```shell
+genome2SynDiv_config -r reference.fa -c config.txt -o SynDiv.config
 ```

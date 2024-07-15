@@ -194,7 +194,7 @@ indica  135 indica.cal.out  indica.cal.out.ins  subpopulation
 rice    193 rice.cal.out    rice.cal.out.ins    population
 
 # run
-cal_Syn_Fst.py -c <Configuration file> -p <syn_Fst.out>
+cal_Syn_Fst -c <Configuration file> -p <syn_Fst.out>
 
 # output file
 syn_Fst.out/syn_Fst.out.ins file format: 
@@ -215,7 +215,7 @@ Chr2    25653   0.0338983       1       0.0306073       0.6621416494426982
 Reference genome gff annotation file, syn_Fst.out file and syn_Fst.out.ins file
 
 # run
-gene_Syn_Fst.py -g <gff file> -syn <syn_Fst.out> -syn_ins <syn_Fst.out.ins>
+gene_Syn_Fst -g <gff file> -syn <syn_Fst.out> -syn_ins <syn_Fst.out.ins>
 
 # output file
 gene_syn_Fst.out/gene_syn_Fst.out.ins file format: 

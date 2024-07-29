@@ -117,11 +117,13 @@ Before begin, you need to prepare a configuration file containing the paths to t
 
 ```shell
 # config.txt
-sample1 genome1.fa
-sample2 genome2.fa
+sample1 sample1.fa
+sample2 sample2.fa
 ...
-sampleN genomeN.fa
+sampleN sampleN.fa
 ```
+
+The first column is the sample name, and the second column is the path to the genome sequence. Sample names and file paths should not contain special characters, especially `_`.
 
 ### 3. Run
 

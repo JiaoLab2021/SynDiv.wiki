@@ -12,6 +12,8 @@
 
 Before begin, let's assume that your genome files are all located in the "genomes" directory.
 
+Sample names should not contain special characters, especially `_`.
+
 ```shell
 tree genomes/
     genomes/

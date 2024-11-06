@@ -83,7 +83,7 @@ Use `show-aligns` to generate the coordinate file for the alignment.
 
 ```shell
 for k in (cat ../chr.id); do (cat ../sample.id | parallel -j 5 -k "/usr/bin/time -v show-aligns -r {}.filter.delta ${k} ${k} 1>{}.${k}.aligns 2>>{}.log" &); done & 
-cat ../sample.id | parallel -j 5 -k "for i in (cat ../chr.id); do cat {}."$i".aligns >> {}.aligns; done" &
+cat ../sample.id | parallel -j 5 -k "for i in \$(cat ../chr.id); do cat {}."$i".aligns >> {}.aligns; done" &
 ```
 
 ### 5. SyRI

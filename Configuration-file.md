@@ -82,7 +82,7 @@ cat ../sample.id | parallel -j 10 -k "/usr/bin/time -v show-coords -THrd {}.filt
 Use `show-aligns` to generate the coordinate file for the alignment.
 
 ```shell
-for k in (cat ../chr.id); do (cat ../sample.id | parallel -j 5 -k "/usr/bin/time -v show-aligns -r {}.filter.delta ${k} ${k} 1>{}.${k}.aligns 2>>{}.log" &); done & 
+for k in $(cat ../chr.id); do (cat ../sample.id | parallel -j 5 -k "/usr/bin/time -v show-aligns -r {}.filter.delta ${k} ${k} 1>{}.${k}.aligns 2>>{}.log" &); done & 
 cat ../sample.id | parallel -j 5 -k "for i in \$(cat ../chr.id); do cat {}."$i".aligns >> {}.aligns; done" &
 ```
 

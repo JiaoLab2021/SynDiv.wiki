@@ -180,51 +180,5 @@ Chr2    3001    8000    0.475328
 ### Calculate Syn-Fst of a single base
 
 ```bash
-# input files
-Configuration file containing SynDiv cal.out results
-
-# Configuration file format:
-sub1	sub1_count	sub1.cal.out	sub1.cal.out.ins	subpopulation
-sub2	sub2_count	sub2.cal.out	sub2.cal.out.ins	subpopulation
-pop	pop_count	pop.cal.out	pop.cal.out.ins	population
-
-# Configuration file example:
-japonica    58  japonica.cal.out    japonica.cal.out.ins    subpopulation
-indica  135 indica.cal.out  indica.cal.out.ins  subpopulation
-rice    193 rice.cal.out    rice.cal.out.ins    population
-
-# run
-cal_Syn_Fst -c <Configuration file> -p <syn_Fst.out>
-
-# output file
-syn_Fst.out/syn_Fst.out.ins file format: 
-#CHROM  POS  japonica_Syntenic_Diversity  indica_Syntenic_Diversity  rice_Syntenic_Diversity  Syn_Fst
-Chr1    191194  0.998493        0.844118        0.688745        0.7311267624122998
-Chr1    238837  0.998493        0.958497        0.826612        1.0067787883412755
-……
-
-Chr2    19195   0.0338983       1       0.492121        1.3950007340870905
-Chr2    25653   0.0338983       1       0.0306073       0.6621416494426982
-……
-```
-
-### Calculate Syn-Fst of genes
-
-```bash
-# input files
-Reference genome gff annotation file, syn_Fst.out file and syn_Fst.out.ins file
-
-# run
-gene_Syn_Fst -g <gff file> -syn <syn_Fst.out> -syn_ins <syn_Fst.out.ins>
-
-# output file
-gene_syn_Fst.out/gene_syn_Fst.out.ins file format: 
-#Genename       Chromosome    Upstream   Downstream  Up_score                  Exon_score           Down_score                   Average_score
-Os01g0174900    Chr1          3837779    3850436     0.11576576425068126(INS)  0.26311876166287473  0.07119486137338063(INS)     0.12346876380230894(INS)
-Os01g0175000    Chr1          3855209    3841283     0.2081690804995401(INS)   0.0                  0.23116331693172504(INS)     0.15778995131408477(INS)
-……
-
-Os02g0102400    Chr2          135152     121773      0.0083938949305232        0.00802427554489495  0.0016918471568026713(INS)   0.006014771253589899(INS)
-Os02g0102600    Chr2          127984     140144      0.00839725248849541       0.0                  0.042462572057922844(INS)    0.02091103714596441(INS)
-……
+SynDiv_c Fst -c subPopulation1.cal.out sunPopulation2.cal.out population.cal.out -o SynDiv.Fst.out
 ```

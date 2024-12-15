@@ -93,7 +93,7 @@ Ler     /home/data/ara/strains/genome/Ler.fa
 Sha     /home/data/ara/strains/genome/Sha.fa
 
 # run
-SynDiv_p -i <no_syn.out file> -g <Genome configuration file> --prefix <no_syn_alignment.out>
+SynDiv_p -i <no_syn.out file> -c <Genome configuration file> --prefix <no_syn_alignment.out>
 
 # output file
 no_syn_alignment.out file format:
@@ -115,7 +115,7 @@ Synteny diversity value for each site based on the collinearity diversity of the
 Reference genome fasta file, coor.out file, no_syn_alignment.out file and aligns files.
 
 # run
-SynDiv_c cal -r <refgenome path> --coor <coor.out file> --syri_outs <no_syn_alignment.out file> --aligns <aligns files> -n <sample names> -o <cal output name>
+SynDiv_c cal -r <refgenome path> --coor <coor.out file> --no_syn < no_syn.out file> --syri_outs <no_syn_alignment.out file> --aligns <aligns files> -n <sample names> -o <cal output name>
 
 # output file
 cal.out file format: 

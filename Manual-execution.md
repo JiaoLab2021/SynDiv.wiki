@@ -180,5 +180,5 @@ Chr2    3001    8000    0.475328
 ### Calculate Syn-Fst of a single base
 
 ```bash
-SynDiv_c Fst -c subPopulation1.cal.out sunPopulation2.cal.out population.cal.out -o SynDiv.Fst.out
+SynDiv_c Fst -c subPopulation1.cal.out subPopulation2.cal.out population.cal.out -o SynDiv.Fst.out
 ```
